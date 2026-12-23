@@ -22,11 +22,37 @@ router.get('/ajouter', (req, res)=> {
 
 router.post('/ajouter', async (req, res)=> {
     const {name, price, quantity} = req.body;
-    console.log(req.body);
-    
+
     await db.query(
         'INSERT INTO crud_produits.produits(nom, prix, quantite) VALUES (?,?,?)',
         [name, price, quantity]
+    );
+    res.redirect('/produits');
+});
+
+router.get('/modifier/:id', async (req, res)=> {
+    const [row] = await db.query(
+        'SELECT * FROM crud_produits.produits WHERE id = ?',
+        req.params.id 
+    );
+
+    if(row.length === 0) return res.status(404).send('produit introuvable');
+
+    res.render('products/form',
+        {
+            titre : "Modification d'un produit", 
+            action: `/produits/modifier/${row[0].id} `,
+            product: row[0]
+        }
+    );
+});
+
+router.post('/modifier/:id', async (req, res)=> {
+    const {name, price, quantity} = req.body;
+    
+    await db.query(
+        'UPDATE crud_produits.produits SET nom = ?, prix = ?, quantite = ? WHERE id = ?',
+        [name, price, quantity, req.params.id]
     );
     res.redirect('/produits');
 });
