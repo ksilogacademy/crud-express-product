@@ -1,3 +1,4 @@
+-- SQLBook: Code
 CREATE DATABASE IF NOT EXISTS crud_produits CHARACTER SET utf8mb4;
 USE crud_produits;
 
