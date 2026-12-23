@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+
+<h1><%= titre %></h1>
+
+<form action="<%= action %>" method="POST">
+  <label class="form-label" for="nom">Nom</label>
+  <input class="form-control mb-3" id="nom" name="name" value="<%= product.nom %>" maxlength="100" required>
+
+  <label class="form-label" for="prix">Prix (FCFA)</label>
+  <input class="form-control mb-3" type="number" id="prix" name="price" value="<%= product.prix %>" min="0" step="0.01" required>
+
+  <label class="form-label" for="quantite">Quantité</label>
+  <input class="form-control mb-3" type="number" id="quantite" name="quantity" value="<%= product.quantite %>" min="0" required>
+
+  <button class="btn btn-success">Enregistrer</button>
+  <a href="/produits" class="btn btn-secondary">Annuler</a>
+</form>
+
+<%- include('../partials/footer') %>

@@ -10,4 +10,25 @@ router.get('/', async (req, res)=> {
     res.render('products/index', {titre : 'Produits', products});
 });
 
-export default router
+router.get('/ajouter', (req, res)=> {
+    res.render('products/form', 
+        {
+            titre : "Ajout d'un produit", 
+            action: '/produits/ajouter',
+            product: {}
+        }
+    )    
+});
+
+router.post('/ajouter', async (req, res)=> {
+    const {name, price, quantity} = req.body;
+    console.log(req.body);
+    
+    await db.query(
+        'INSERT INTO crud_produits.produits(nom, prix, quantite) VALUES (?,?,?)',
+        [name, price, quantity]
+    );
+    res.redirect('/produits');
+});
+
+export default router;
