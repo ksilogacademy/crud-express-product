@@ -57,4 +57,9 @@ router.post('/modifier/:id', async (req, res)=> {
     res.redirect('/produits');
 });
 
+router.post('/supprimer/:id', async (req, res) => {
+  await db.query('DELETE FROM crud_produits.produits WHERE id = ?', [req.params.id]);
+  res.redirect('/produits');
+});
+
 export default router;

@@ -1,6 +1,8 @@
 <%- include('../partials/header') %>
 
   <h1>Produits</h1>
+  <a href="/produits/ajouter" class="btn btn-primary mb-3 offset-8">Ajouter</a>
+
   <table class="table table-striped">
     <tr>
       <th>Nom</th>
@@ -8,22 +10,20 @@
       <th>Quantité</th>
       <th>Actions</th>
     </tr>
-    <% products.forEach(p=> { %>
+    <% products.forEach(p => { %>
       <tr>
+        <td><%= p.nom %></td>
+        <td><%= p.prix %></td>
+        <td><%= p.quantite %></td>
         <td>
-          <%= p.nom %>
-        </td>
-        <td>
-          <%= p.prix %>
-        </td>
-        <td>
-          <%= p.quantite %>
-        </td>
-        <td> 
           <a href="/produits/modifier/<%= p.id %>" class="btn btn-warning btn-sm">Modifier</a>
+          <form action="/produits/supprimer/<%= p.id %>" method="POST" class="d-inline"
+                onsubmit="return confirm('Supprimer ce produit ?')">
+            <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+          </form>
         </td>
       </tr>
-      <% }) %>
+    <% }) %>
   </table>
 
-  <%- include('../partials/footer') %>
+<%- include('../partials/footer') %>
